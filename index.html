@@ -168,35 +168,76 @@ dialog::backdrop{background:rgba(0,0,0,.8)}.dialog-top{display:flex;justify-cont
 </style>
 <script>try{var savedTheme=localStorage.getItem('sasaki-theme');if(savedTheme==='dark'||savedTheme==='light')document.documentElement.setAttribute('data-theme',savedTheme);}catch(e){}</script>
 <style data-fx-premium>
-/* ===== FX PREMIUM SatoTech (camada de efeitos; conteudo intacto) ===== */
+/* ===== FX PREMIUM SatoTech v2 (camada de efeitos; conteudo intacto) ===== */
 html.fx .fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,.61,.21,1),transform .7s cubic-bezier(.22,.61,.21,1)}
 html.fx .fx-rv.fx-in{opacity:1;transform:none}
 html.fx .fx-hero{opacity:0;transform:translateY(14px);transition:opacity .85s cubic-bezier(.22,.61,.21,1),transform .85s cubic-bezier(.22,.61,.21,1)}
 html.fx .fx-hero.fx-in{opacity:1;transform:none}
-html.fx .hero-img img{transition:filter 1.1s ease,transform 1.1s cubic-bezier(.22,.61,.21,1)}
-html.fx .hero-img.fx-hero:not(.fx-in) img{filter:blur(10px);transform:scale(1.06)}
+/* Cards: subida com inclinacao 3D leve */
+html.fx #cars{perspective:1100px}
+html.fx .card.fx-rv{transform:translateY(24px) rotateX(7deg)}
+html.fx .card.fx-rv.fx-in{transform:none}
+/* Fotos dos cards abrindo em cortina */
+html.fx .card .ph{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.22,.61,.21,1) .1s}
+html.fx .card.fx-in .ph{clip-path:inset(0 0 0% 0)}
+/* Hero: zoom lento continuo (so pra frente) + feixe de luz na abertura */
+html.fx .hero-img{position:relative}
+html.fx .hero-img img{transition:filter 1.1s ease;animation:fx-zoom 18s cubic-bezier(.22,.61,.21,1) .1s both}
+html.fx .hero-img.fx-hero:not(.fx-in) img{filter:blur(10px)}
+@keyframes fx-zoom{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+html.fx .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.32) 50%,transparent 58%);transform:translateX(-110%);pointer-events:none}
+html.fx .hero-img.fx-in::after{animation:fx-beam 1.5s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes fx-beam{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+/* Cabecalho: sombra ao rolar */
 html.fx .topbar{transition:box-shadow .3s ease}
 html.fx .topbar.fx-sc{box-shadow:0 8px 28px rgba(6,30,24,.22)}
+/* Barra de destaque dos titulos de secao */
 html.fx .sec-head .fx-bar{display:block;width:44px;height:3px;border-radius:2px;background:var(--gold);margin-top:12px;transform:scaleX(0);transform-origin:left center;transition:transform .8s cubic-bezier(.22,.61,.21,1) .15s}
 html.fx .sec-head.fx-in .fx-bar{transform:scaleX(1)}
-html.fx .btn-gold,html.fx .btn-wa{position:relative;overflow:hidden}
-html.fx .btn-gold::after,html.fx .btn-wa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);transform:translateX(-130%);pointer-events:none}
-html.fx .btn-gold.fx-shine::after,html.fx .btn-wa.fx-shine::after{transform:translateX(130%);transition:transform .9s ease}
+/* Titulos com mascara palavra por palavra */
+html.fx .fx-wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+html.fx .fx-w{display:inline-block;transform:translateY(115%);transition:transform .55s cubic-bezier(.22,.61,.21,1)}
+html.fx h2.fx-won .fx-w{transform:translateY(0)}
+/* CTA principal: brilho periodico + glow pulsante (vale no toque) */
+html.fx .btn-gold{position:relative;overflow:hidden;animation:fx-glow 2.8s ease-in-out infinite}
+@keyframes fx-glow{0%,100%{box-shadow:0 0 10px 1px rgba(14,122,95,.16)}50%{box-shadow:0 0 22px 5px rgba(14,122,95,.32)}}
+html.fx[data-theme="dark"] .btn-gold{animation-name:fx-glow-d}
+@keyframes fx-glow-d{0%,100%{box-shadow:0 0 10px 1px rgba(229,50,45,.18)}50%{box-shadow:0 0 22px 5px rgba(229,50,45,.34)}}
+html.fx .btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);transform:translateX(-130%);pointer-events:none;animation:fx-sheen 3.8s ease-in-out infinite}
+@keyframes fx-sheen{0%{transform:translateX(-130%)}18%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+/* CTA WhatsApp: brilho na entrada e no hover */
+html.fx .btn-wa{position:relative;overflow:hidden}
+html.fx .btn-wa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);transform:translateX(-130%);pointer-events:none}
+html.fx .btn-wa.fx-shine::after{transform:translateX(130%);transition:transform .9s ease}
+/* Linha de progresso de leitura */
+.fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:80;pointer-events:none}
+/* Faixa de servicos em movimento (frases da propria pagina) */
+.fx-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);margin-top:26px;padding:11px 0}
+.fx-mq-track{display:flex;width:max-content;animation:fx-mq 28s linear infinite}
+.fx-mq-group{flex:none;white-space:nowrap;font-family:'Sora',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+@keyframes fx-mq{to{transform:translateX(-50%)}}
 @media(hover:hover) and (pointer:fine){
-html.fx .btn-gold:hover::after,html.fx .btn-wa:hover::after{transform:translateX(130%);transition:transform .9s ease}
-html.fx .card{transition:opacity .7s cubic-bezier(.22,.61,.21,1),transform .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
-html.fx .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(13,43,34,.16)}
-html.fx[data-theme="dark"] .card:hover{box-shadow:0 16px 36px rgba(0,0,0,.5)}
+html.fx .btn-wa:hover::after{transform:translateX(130%);transition:transform .9s ease}
+html.fx .card{transition:opacity .7s cubic-bezier(.22,.61,.21,1),transform .5s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
+html.fx .card.fx-in:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(13,43,34,.16)}
+html.fx[data-theme="dark"] .card.fx-in:hover{box-shadow:0 16px 36px rgba(0,0,0,.5)}
 html.fx .card .ph{overflow:hidden}
 html.fx .card .ph img{transition:transform .8s cubic-bezier(.22,.61,.21,1)}
 html.fx .card:hover .ph img{transform:scale(1.045)}
+.fx-marquee:hover .fx-mq-track{animation-play-state:paused}
 }
 @media (prefers-reduced-motion: reduce){
 html.fx .fx-rv,html.fx .fx-hero{opacity:1!important;transform:none!important;transition:none!important}
-html.fx .hero-img img{filter:none!important;transform:none!important;transition:none!important}
+html.fx .hero-img img{filter:none!important;transform:none!important;transition:none!important;animation:none!important}
+html.fx .hero-img::after{display:none!important}
+html.fx .btn-gold{animation:none!important}
 html.fx .btn-gold::after,html.fx .btn-wa::after{display:none!important}
 html.fx .sec-head .fx-bar{transform:scaleX(1)!important;transition:none!important}
+html.fx h2 .fx-w{transform:none!important;transition:none!important}
+html.fx .card .ph{clip-path:none!important;transition:none!important}
 html.fx .card,html.fx .card .ph img{transition:none!important}
+.fx-mq-track{animation:none!important}
+.fx-progress{display:none!important}
 }
 </style>
 </head>
@@ -1390,18 +1431,43 @@ try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch
 root.classList.add("fx");
 function q(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
 function shine(el){
-  var btns=q(".btn-gold,.btn-wa",el);
-  if(el.classList&&el.classList.contains("btn-gold"))btns.push(el);
+  var btns=q(".btn-wa",el);
   if(el.classList&&el.classList.contains("btn-wa"))btns.push(el);
   btns.forEach(function(b){b.classList.add("fx-shine");setTimeout(function(){b.classList.remove("fx-shine");},1400);});
 }
-function reveal(el){if(!el||el.classList.contains("fx-in"))return;el.classList.add("fx-in");shine(el);}
-/* ---------- Hero em cascata ---------- */
+function won(h2){if(h2&&h2.querySelector(".fx-w"))h2.classList.add("fx-won");}
+function reveal(el){
+  if(!el||el.classList.contains("fx-in"))return;
+  el.classList.add("fx-in");shine(el);
+  if(el.tagName==="H2")won(el);
+  q("h2",el).forEach(won);
+}
+/* ---------- Titulos: mascara palavra por palavra ---------- */
+function splitTitle(h2){
+  if(!h2||h2.querySelector(".fx-w"))return;
+  var text=h2.textContent;
+  if(!text||!text.trim())return;
+  var parts=text.split(/(\s+)/),frag=document.createDocumentFragment(),wi=0;
+  parts.forEach(function(p){
+    if(!p)return;
+    if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(" "));return;}
+    var m=document.createElement("span");m.className="fx-wm";
+    var w=document.createElement("span");w.className="fx-w";w.textContent=p;
+    w.style.transitionDelay=(wi*45)+"ms";wi++;
+    m.appendChild(w);frag.appendChild(m);
+  });
+  h2.textContent="";h2.appendChild(frag);
+  setTimeout(function(){q(".fx-w",h2).forEach(function(w){w.style.transitionDelay="";});},wi*45+700);
+}
+function splitAllTitles(){q("#view-site .sec-head h2, #view-site .fin h2, #view-prop h2").forEach(splitTitle);}
+splitAllTitles();
+/* ---------- Hero em cascata (marca + hero + numeros) ---------- */
 var heroEls=[];
+var brand=document.querySelector(".topbar .brand");
 var hero=document.querySelector("#view-site .hero");
 if(hero){
   var parts=[hero.querySelector(".kicker"),hero.querySelector("h1"),hero.querySelector(".hero-grid p"),hero.querySelector(".cta-row"),hero.querySelector(".hero-img")].filter(Boolean);
-  var all=parts.concat(q(".stat",hero));
+  var all=(brand?[brand]:[]).concat(parts).concat(q(".stat",hero));
   all.forEach(function(el,i){
     el.classList.add("fx-hero");el.__fx=1;heroEls.push(el);
     var d=i*90;if(d)el.style.transitionDelay=d+"ms";
@@ -1424,6 +1490,7 @@ q("#view-site .contact .box").forEach(function(el,i){addTarget(el,(i%3)*70);});
 q("#view-site .fin, #view-site .rev, #view-site section .cta-row").forEach(function(el){addTarget(el,0);});
 q("#view-prop .panel, #view-prop .price-box").forEach(function(el){addTarget(el,0);});
 q("#view-prop .steps li, #view-prop .check li").forEach(function(el,i){addTarget(el,(i%4)*60);});
+q("#view-prop h2").forEach(function(el){addTarget(el,0);});
 q("#view-aios .conecta-frame-wrap").forEach(function(el){addTarget(el,0);});
 /* ---------- Contadores (terminam no valor original) ---------- */
 var counters=[];
@@ -1441,6 +1508,32 @@ function runCounter(c){
   }
   requestAnimationFrame(step);
 }
+/* ---------- Faixa de servicos (frases da propria pagina, via T()) ---------- */
+var mqGroups=[];
+function mqText(){
+  if(typeof T!=="function")return null;
+  try{
+    var keys=["sv_mech","sv_shaken","sv_tire","sv_rent","sv_ins","sv_tow"];
+    var phrases=keys.map(function(k){return T(k);}).filter(function(s){return s&&s.trim();});
+    if(phrases.length<3)return null;
+    return phrases.join("  ·  ")+"  ·  ";
+  }catch(e){return null;}
+}
+function buildMarquee(){
+  var txt=mqText();if(!txt||!hero)return;
+  var mq=document.createElement("div");mq.className="fx-marquee";mq.setAttribute("aria-hidden","true");
+  var track=document.createElement("div");track.className="fx-mq-track";
+  for(var i=0;i<2;i++){
+    var g=document.createElement("span");g.className="fx-mq-group";g.textContent=txt;
+    track.appendChild(g);mqGroups.push(g);
+  }
+  mq.appendChild(track);
+  hero.parentNode.insertBefore(mq,hero.nextSibling);
+}
+buildMarquee();
+/* ---------- Linha de progresso de leitura ---------- */
+var prog=document.createElement("div");prog.className="fx-progress";prog.setAttribute("aria-hidden","true");
+document.body.appendChild(prog);
 /* ---------- Observadores e redes de seguranca ---------- */
 var allFx=targets.concat(heroEls);
 function sweep(){
@@ -1474,7 +1567,7 @@ setTimeout(function(){
   allFx.forEach(reveal);
   counters.forEach(function(c){if(c.done)c.el.textContent=c.original;});
 },7000);
-/* ---------- Troca de tela e re-render da grade ---------- */
+/* ---------- Troca de tela, idioma e re-render da grade ---------- */
 if(window.MutationObserver){
   ["view-site","view-aios","view-prop"].forEach(function(id){
     var m=document.getElementById(id);
@@ -1485,9 +1578,31 @@ if(window.MutationObserver){
     q(".card",cars).forEach(function(c){if(!c.__fx){c.__fx=1;c.classList.add("fx-rv");c.classList.add("fx-in");}});
   }).observe(cars,{childList:true});
 }
-/* ---------- Sombra do cabecalho ao rolar ---------- */
+var langSel=document.getElementById("lang-select");
+if(langSel)langSel.addEventListener("change",function(){
+  setTimeout(function(){
+    splitAllTitles();
+    q("#view-site .sec-head h2, #view-site .fin h2, #view-prop h2").forEach(function(h2){
+      if(h2.classList.contains("fx-in")||(h2.closest&&h2.closest(".fx-in")))won(h2);
+    });
+    var txt=mqText();
+    if(txt)mqGroups.forEach(function(g){g.textContent=txt;});
+  },60);
+});
+/* ---------- Sombra do cabecalho + progresso ao rolar ---------- */
 var bar=document.querySelector(".topbar");
-function onScroll(){if(bar)bar.classList.toggle("fx-sc",window.scrollY>8);}
+var ticking=false;
+function updProg(){
+  ticking=false;
+  var h=document.documentElement;
+  var max=h.scrollHeight-window.innerHeight;
+  var p=max>0?window.scrollY/max:0;
+  prog.style.transform="scaleX("+p+")";
+}
+function onScroll(){
+  if(bar)bar.classList.toggle("fx-sc",window.scrollY>8);
+  if(!ticking){ticking=true;requestAnimationFrame(updProg);}
+}
 window.addEventListener("scroll",onScroll,{passive:true});
 onScroll();
 })();
