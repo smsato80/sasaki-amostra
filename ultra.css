@@ -1,0 +1,48 @@
+/* SatoTech Ultra - Sasaki Cars - camada de efeitos (somente #view-site) */
+/* Nada nasce escondido: estados iniciais de reveal so existem via classes adicionadas pelo ultra.js */
+
+/* A6 Arco nas fotos: foto principal do hero */
+#view-site .hero-img{border-radius:999px 999px 24px 24px;position:relative}
+#view-site .hero-img img{border-radius:999px 999px 24px 24px}
+#view-site .hero-img::after{content:"";position:absolute;inset:-9px;border:2px solid var(--gold);border-radius:999px 999px 30px 30px;pointer-events:none;opacity:.55}
+/* Arco nas fotos dos carros do estoque (no img, para nao recortar o selo) */
+#view-site .card .ph img{border-radius:120px 120px 0 0}
+
+/* C4 Vidro sobre Foto: selo dos cards ganha vidro fosco real */
+#view-site .card .badge{backdrop-filter:blur(8px) saturate(1.25);-webkit-backdrop-filter:blur(8px) saturate(1.25);border:1px solid rgba(255,255,255,.22)}
+/* Camada de vidro decorativa sobre a foto do hero (criada pelo ultra.js, sem texto) */
+#view-site .ultra-glass{position:absolute;left:14px;right:14px;bottom:14px;height:64px;border-radius:18px;background:rgba(11,61,51,.34);backdrop-filter:blur(10px) saturate(1.25);-webkit-backdrop-filter:blur(10px) saturate(1.25);border:1px solid rgba(255,255,255,.28);pointer-events:none;z-index:2}
+
+/* A8 Cards a Deriva: cartoes de prova flutuando devagar (so transform) */
+@keyframes ultraDrift{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(-.4deg)}100%{transform:translateY(0) rotate(0deg)}}
+#view-site .stats .stat{animation:ultraDrift 7s ease-in-out infinite}
+#view-site .stats .stat:nth-child(2){animation-duration:8.5s;animation-delay:-2.4s}
+#view-site .stats .stat:nth-child(3){animation-duration:7.8s;animation-delay:-4.6s}
+
+/* Pulso no CTA principal (so transform) */
+@keyframes ultraPulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+#view-site .cta-row .btn-gold{animation:ultraPulse 2.6s ease-in-out infinite}
+
+/* Grao sutil somente dentro do hero da amostra */
+#view-site .hero{position:relative}
+#view-site .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+#view-site .hero>*{position:relative;z-index:1}
+
+/* B1 Split reveal palavra por palavra (classes adicionadas so via JS) */
+#view-site .ultra-w{display:inline-block;overflow:hidden;vertical-align:bottom}
+#view-site .ultra-wi{display:inline-block;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s ease}
+#view-site .ultra-pre .ultra-wi{transform:translateY(110%);opacity:0}
+#view-site .ultra-in .ultra-wi{transform:translateY(0);opacity:1}
+
+/* E1 Revela no caminho (classes adicionadas so via JS) */
+#view-site .ultra-rv{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+#view-site .ultra-rv.ultra-pre{transform:translateY(18px);opacity:0}
+#view-site .ultra-rv.ultra-in{transform:translateY(0);opacity:1}
+
+/* Rede de seguranca externa: forca o estado final de tudo */
+html.ultra-force #view-site .ultra-wi,html.ultra-force #view-site .ultra-rv{transform:none!important;opacity:1!important}
+
+@media (prefers-reduced-motion:reduce){
+  #view-site .stats .stat,#view-site .cta-row .btn-gold{animation:none!important}
+  #view-site .ultra-wi,#view-site .ultra-rv{transition:none!important}
+}
