@@ -173,11 +173,11 @@ dialog::backdrop{background:rgba(0,0,0,.8)}.dialog-top{display:flex;justify-cont
    No arch mask anywhere: all corners are straight, thin-framed rectangles. */
 
 /* ---------- HERO: full-bleed photo, cinematic veil, straight thin frame ---------- */
-#view-site .u2-hero{position:relative;overflow:hidden;border-radius:6px;margin-top:22px;padding:0;background:#0b3d33;box-shadow:0 24px 60px rgba(11,61,51,.28)}
+#view-site .u2-hero{position:relative;overflow:hidden;border-radius:6px;margin-top:22px;padding:0;background:#101214;box-shadow:0 24px 60px rgba(0,0,0,.30)}
 #view-site .u2-hero-media{position:absolute;inset:0;z-index:0;border:0;border-radius:0;box-shadow:none;overflow:hidden}
 #view-site .u2-hero-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;animation:u2kb 18s ease-in-out infinite alternate}
 @keyframes u2kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-#view-site .u2-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(7,36,28,.93) 0%,rgba(7,36,28,.82) 46%,rgba(7,36,28,.38) 78%,rgba(7,36,28,.22) 100%),linear-gradient(to top,rgba(7,36,28,.88) 0%,rgba(7,36,28,0) 46%);pointer-events:none}
+#view-site .u2-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(8,9,11,.94) 0%,rgba(8,9,11,.84) 46%,rgba(8,9,11,.40) 78%,rgba(8,9,11,.24) 100%),linear-gradient(to top,rgba(8,9,11,.90) 0%,rgba(8,9,11,0) 46%);pointer-events:none}
 #view-site .u2-hero::after{content:"";position:absolute;inset:14px;z-index:3;border:1px solid rgba(255,255,255,.30);border-radius:2px;pointer-events:none}
 #view-site .u2-hero .hero-grid{position:static;display:block;max-width:720px;padding:64px 48px 30px}
 #view-site .u2-hero .hero-grid > div:first-child{position:relative;z-index:2}
@@ -187,7 +187,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}.dialog-top{display:flex;justify-cont
 #view-site .u2-hero p{color:rgba(255,255,255,.87);font-size:19px;max-width:46ch}
 #view-site .u2-hero .cta-row{margin-top:28px}
 #view-site .u2-hero .btn-ghost{background:rgba(255,255,255,.06);color:#ffffff;border-color:rgba(255,255,255,.55)}
-#view-site .u2-hero .stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 48px 46px;background:rgba(8,38,30,.58);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.24);border-radius:4px;overflow:hidden}
+#view-site .u2-hero .stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 48px 46px;background:rgba(10,11,13,.60);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.24);border-radius:4px;overflow:hidden}
 #view-site .u2-hero .stat{background:transparent;border:0;border-radius:0;box-shadow:none;padding:18px 20px}
 #view-site .u2-hero .stat + .stat{border-left:1px solid rgba(255,255,255,.18)}
 #view-site .u2-hero .stat b{color:var(--mint);font-size:30px}
@@ -203,7 +203,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}.dialog-top{display:flex;justify-cont
 #view-site .tools input{border-radius:6px;padding:14px 16px}
 #view-site .chips button{border-radius:6px}
 #view-site .grid{gap:20px}
-#view-site .card{border-radius:6px;box-shadow:0 4px 18px rgba(13,43,34,.07)}
+#view-site .card{border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
 #view-site .card .ph img{aspect-ratio:16/10}
 #view-site .card .bd{padding:20px;gap:9px}
 #view-site .card .badge{border-radius:3px}
@@ -218,7 +218,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}.dialog-top{display:flex;justify-cont
 #view-site .svc b{font-size:17px;margin-bottom:4px}
 
 /* ---------- Review band: dark green full band ---------- */
-#view-site .rev{background:var(--topbar);border:0;border-radius:6px;padding:34px}
+#view-site .rev{background:#141517;border:0;border-radius:6px;padding:34px}
 #view-site .rev .big{color:var(--mint)}
 #view-site .rev p{color:rgba(255,255,255,.82)!important}
 #view-site .rev .btn-ghost{color:#ffffff;border-color:rgba(255,255,255,.55)}
@@ -242,7 +242,7 @@ html.u2-force #view-site .u2-rv,html.u2-force #view-site .u2-wi{opacity:1!import
 
 @media (hover:hover) and (pointer:fine){
   #view-site .card{transition:transform .45s cubic-bezier(.22,.61,.21,1),box-shadow .45s ease}
-  #view-site .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(13,43,34,.16)}
+  #view-site .card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(0,0,0,.16)}
   #view-site .card .ph{overflow:hidden}
   #view-site .card .ph img{transition:transform .8s cubic-bezier(.22,.61,.21,1)}
   #view-site .card:hover .ph img{transform:scale(1.05)}
@@ -271,6 +271,22 @@ html.u2-force #view-site .u2-rv,html.u2-force #view-site .u2-wi{opacity:1!import
   #view-site .u2-progress{display:none!important}
 }
 
+</style>
+<style data-u3>
+/* U3 header fix (authorised scope exception): two-row header on small screens,
+   same pattern validated on KS AUTO. Brand + language + theme on top,
+   view switch full width below. No overlap in 360px. Global chrome only. */
+@media(max-width:640px){
+ .topbar-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand langs theme" "switch switch switch";gap:9px 10px;padding:10px 14px}
+ .brand{grid-area:brand;margin-right:0;gap:9px}
+ .brand .brand-logo{width:36px;height:36px}
+ .brand b{font-size:17px}
+ .brand small{font-size:10px}
+ .switch{grid-area:switch;width:100%;padding:3px}
+ .switch button{flex:1;font-size:12.5px;padding:7px 4px;text-align:center}
+ .langs{grid-area:langs;width:112px;font-size:12px;padding:7px;height:34px}
+ .theme-btn{grid-area:theme}
+}
 </style>
 </head>
 <body>
